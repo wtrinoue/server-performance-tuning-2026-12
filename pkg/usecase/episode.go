@@ -41,16 +41,16 @@ func (u *UsecaseImpl) ListEpisodes(ctx context.Context, req *ListEpisodesRequest
 	seasonIDs := make([]string, 0, len(episodes))
 	for _, e := range episodes {
 	seriesIDs = append(seriesIDs, e.SeriesID)
-	if e.SeasonID !‌= nil {
+	if e.SeasonID != nil {
 		seasonIDs = append(seasonIDs, *e.SeasonID)
 	}
 	}
 	series, err := u.db.Series.BatchGet(ctx, seriesIDs)
-	if err !‌= nil {
+	if err != nil {
 	return nil, errcode.New(err)
 	}
 	seasons, err := u.db.Season.BatchGet(ctx, seasonIDs)
-	if err !‌= nil {
+	if err != nil {
 	return nil, errcode.New(err)
 	}
 
