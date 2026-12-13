@@ -30,9 +30,9 @@ $ curl 'localhost:8080/episodes?limit=3&offset=0&seasonId=374-745_s1&seriesId=37
 | `make mysql` | MySQL に接続する |
 | `make run-local` | アプリだけをホストで動かす (先に `docker compose up -d mysql valkey external-api` が必要) |
 | `make test` | テストを実行する (Docker 上) |
-| `make fmt` | コードを整形する (`go fmt`) |
-| `make lint` | 静的解析を実行する (`go vet`) |
-| `make generate` | `go generate` を実行する |
+| `make fmt` | コードを整形する (`go fmt` / Docker 上) |
+| `make lint` | 静的解析を実行する (`go vet` / Docker 上) |
+| `make generate` | `go generate` を実行する (Docker 上) |
 | `make k6` | k6 で負荷をかける (`make k6 TARGET_RATE=2` のように、毎秒の実行回数を下げられる。既定は 20) |
 | `make k6-singleflight` | singleflight の有無を比べる k6 シナリオを流す |
 | `make ec2` | 負荷試験用 EC2 に SSM で入る。事前に `.env.local` に `GITHUB_ID=<自分の GitHub ID>` を書いておく |
